@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bellezza Prime | Clínica de Estética Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#CFAF70',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom CSS for animations and effects */
+        .fade-in {
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.7) 100%);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="font-sans bg-white text-black">
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5511999999999" target="_blank" class="fixed bottom-8 right-8 z-50 whatsapp-btn bg-[#25D366] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-xl">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-black bg-opacity-90 text-white z-40 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-serif font-bold text-gold">BELLEZZA PRIME</div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-10">
+                    <a href="#home" class="text-white hover:text-gold transition">Início</a>
+                    <a href="#servicos" class="text-white hover:text-gold transition">Serviços</a>
+                    <a href="#depoimentos" class="text-white hover:text-gold transition">Depoimentos</a>
+                    <a href="#precos" class="text-white hover:text-gold transition">Preços</a>
+                    <a href="#contato" class="text-white hover:text-gold transition">Contato</a>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pt-4 pb-2">
+                <a href="#home" class="block py-2 text-white hover:text-gold">Início</a>
+                <a href="#servicos" class="block py-2 text-white hover:text-gold">Serviços</a>
+                <a href="#depoimentos" class="block py-2 text-white hover:text-gold">Depoimentos</a>
+                <a href="#precos" class="block py-2 text-white hover:text-gold">Preços</a>
+                <a href="#contato" class="block py-2 text-white hover:text-gold">Contato</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center">
+        <div class="absolute inset-0 bg-black">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                 alt="Tratamento facial de luxo" 
+                 class="w-full h-full object-cover opacity-80">
+        </div>
+        
+        <div class="hero-overlay absolute inset-0"></div>
+        
+        <div class="relative z-10 text-center px-6 fade-in">
+            <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6">BELLEZZA PRIME</h1>
+            <p class="text-xl md:text-2xl text-gold font-light mb-10 max-w-3xl mx-auto">Excelência em estética facial e corporal. Sua beleza, nossa arte.</p>
+            <a href="#contato" class="bg-gold text-black px-8 py-3 font-medium hover:bg-opacity-90 transition">AGENDE SUA CONSULTA</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10 fade-in">
+                    <h2 class="font-serif text-3xl md:text-4xl text-black mb-6">Sobre a Bellezza Prime</h2>
+                    <p class="text-gray-700 mb-6">Na Bellezza Prime, acreditamos que cada pessoa merece sentir-se confiante e radiante. Nossa clínica de estética premium oferece tratamentos personalizados com tecnologia de ponta e profissionais altamente qualificados.</p>
+                    <p class="text-gray-700 mb-8">Com uma abordagem holística da beleza, combinamos técnicas avançadas com produtos de luxo para resultados naturais e duradouros.</p>
+                    <div class="flex space-x-4">
+                        <div class="text-center">
+                            <div class="text-3xl font-serif text-gold">+15</div>
+                            <div class="text-sm text-gray-600">Anos de experiência</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-serif text-gold">10K+</div>
+                            <div class="text-sm text-gray-600">Clientes satisfeitos</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-serif text-gold">50+</div>
+                            <div class="text-sm text-gray-600">Tratamentos exclusivos</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 fade-in">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="overflow-hidden rounded-lg">
+                            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                                 alt="Clínica de estética" 
+                                 class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                        </div>
+                        <div class="overflow-hidden rounded-lg">
+                            <img src="https://images.unsplash.com/photo-1599351431404-4336c359106b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                                 alt="Equipe de profissionais" 
+                                 class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                        </div>
+                        <div class="overflow-hidden rounded-lg col-span-2">
+                            <img src="https://images.unsplash.com/photo-1556228578-8c1e5ccfebbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                                 alt="Sala de tratamento" 
+                                 class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicos" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-serif text-3xl md:text-4xl text-black mb-4">Nossos Serviços</h2>
+                <div class="w-20 h-1 bg-gold mx-auto"></div>
+                <p class="text-gray-600 mt-6 max-w-2xl mx-auto">Oferecemos os tratamentos mais avançados em estética facial e corporal, com protocolos personalizados para cada necessidade.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md service-card transition duration-500 fade-in">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1534525251746-4a7b7c554c60?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Tratamento facial" 
+                             class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl text-black mb-3">Rejuvenescimento Facial</h3>
+                        <p class="text-gray-600 mb-4">Protocolos personalizados com toxina botulínica, preenchimentos e bioestimuladores para um aspecto natural e rejuvenescido.</p>
+                        <a href="#" class="text-gold font-medium flex items-center">
+                            Saiba mais <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md service-card transition duration-500 fade-in">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1625772452859-1c1834594a1b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Tratamento corporal" 
+                             class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl text-black mb-3">Harmonização Corporal</h3>
+                        <p class="text-gray-600 mb-4">Técnicas avançadas para modelagem corporal, redução de medidas e tratamento de gordura localizada com resultados impressionantes.</p>
+                        <a href="#" class="text-gold font-medium flex items-center">
+                            Saiba mais <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md service-card transition duration-500 fade-in">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1599351431404-4336c359106b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Peeling químico" 
+                             class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl text-black mb-3">Peeling Químico Premium</h3>
+                        <p class="text-gray-600 mb-4">Tratamento que renova a pele, melhorando textura, tom e reduzindo imperfeições com formulações exclusivas e personalizadas.</p>
+                        <a href="#" class="text-gold font-medium flex items-center">
+                            Saiba mais <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 fade-in">
+                <a href="#" class="border border-gold text-gold px-8 py-3 font-medium hover:bg-gold hover:text-white transition">VER TODOS OS SERVIÇOS</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="depoimentos" class="py-20 bg-black text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-serif text-3xl md:text-4xl text-gold mb-4">Depoimentos</h2>
+                <div class="w-20 h-1 bg-white mx-auto"></div>
+                <p class="text-gray-300 mt-6 max-w-2xl mx-auto">O que nossos clientes dizem sobre a experiência Bellezza Prime</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-gray-900 rounded-lg p-8 testimonial-card hover:bg-opacity-90 transition fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="text-gold text-2xl mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">"A Bellezza Prime transformou minha autoestima. Os tratamentos faciais são incríveis e a equipe é extremamente profissional. Recomendo a todos que buscam resultados de excelência."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Cliente" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-medium text-white">Mariana Almeida</h4>
+                            <p class="text-sm text-gray-400">Paciente há 3 anos</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-gray-900 rounded-lg p-8 testimonial-card hover:bg-opacity-90 transition fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="text-gold text-2xl mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">"Finalmente encontrei um lugar que entende minhas necessidades estéticas. Os resultados do tratamento corporal superaram minhas expectativas. Ambiente luxuoso e atendimento impecável."</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Cliente" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-medium text-white">Camila Rocha</h4>
+                            <p class="text-sm text-gray-400">Paciente há 1 ano</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-gray-900 rounded-lg p-8 testimonial-card hover:bg-opacity-90 transition fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="text-gold text-2xl mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">"A abordagem personalizada da Bellezza Prime fez toda a diferença para mim. Meu peeling químico foi adaptado às minhas necessidades e o resultado foi uma pele renovada sem agressões. Perfeito!"</p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Cliente" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-medium text-white">Fernanda Lima</h4>
+                            <p class="text-sm text-gray-400">Paciente há 6 meses</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="precos" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-serif text-3xl md:text-4xl text-black mb-4">Nossos Planos</h2>
+                <div class="w-20 h-1 bg-gold mx-auto"></div>
+                <p class="text-gray-600 mt-6 max-w-2xl mx-auto">Invista em sua beleza com nossos programas de tratamento personalizados</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Plan 1 -->
+                <div class="bg-gray-50 rounded-lg p-8 border border-gray-200 fade-in">
+                    <h3 class="font-serif text-xl text-black mb-2">Básico</h3>
+                    <div class="text-4xl font-serif text-gold mb-4">R$ 299<span class="text-lg">/mês</span></div>
+                    <p class="text-gray-600 mb-6">Ideal para manutenção da pele e cuidados essenciais</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold mr-2"></i>
+                            <span>1 Limpeza de pele profissional</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold mr-2"></i>
+                            <span>Hidratação facial</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold mr-2"></i>
+                            <span>1 Massagem relaxante</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-times mr-2"></i>
+                            <span>Tratamentos avançados</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-times mr-2"></i>
+                            <span>Descontos em produtos</span>
+                        </li>
+                    </ul>
+                    <a href="#contato" class="block text-center border border-gold text-gold px-6 py-3 font-medium hover:bg-gold hover:text-white transition">ASSINAR</a>
+                </div>
+                
+                <!-- Plan 2 (Featured) -->
+                <div class="bg-black text-white rounded-lg p-8 border border-gold relative fade-in transform hover:scale-105 transition duration-300">
+                    <div class="absolute top-0 right-0 bg-gold text-black px-3 py-1 text-sm font-medium">MAIS POPULAR</div>
+                    <h3 class="font-serif text-xl text-gold mb-2">Premium</h3>
+                    <div class="text-4xl font-serif text-white mb-4">R$ 599<span class="text-lg">/mês</span></div>
+                    <p class="text-gray-300 mb-6">Programa completo de rejuvenescimento e cuidados</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold mr-2"></i>
+                            <span>2 Limpezas de pele profissional</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold mr-2"></i>
+                            <span>Peeling químico mensal</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold mr-2"></i>
+                            <span>2 Massagens terapêuticas</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold mr-2"></i>
+                            <span>1 Tratamento avançado</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold mr-2"></i>
+                            <span>15% desconto em produtos</span>
+                        </li>
+                    </ul>
+                    <a href="#contato" class="block text-center bg-gold text-black px-6 py-3 font-medium hover:bg-opacity-90 transition">ASSINAR</a>
+                </div>
+                
+                <!-- Plan 3 -->
+                <div class="bg-gray-50 rounded-lg p-8 border border-gray-200 fade-in">
+                    <h3 class="font-serif text-xl text-black mb-2">VIP</h3>
+                    <div class="text-4xl font-serif text-gold mb-4">R$ 999<span class="text-lg">/mês</span></div>
+                    <p class="text-gray-600 mb-6">Experiência Bellezza Prime completa e personalizada</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold mr-2"></i>
+                            <span>4 Limpezas de pele profissional</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold mr-2"></i>
+                            <span>Peeling químico personalizado</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold mr-2"></i>
+                            <span>4 Massagens terapêuticas</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold mr-2"></i>
+                            <span>2 Tratamentos avançados</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold mr-2"></i>
+                            <span>25% desconto em produtos</span>
+                        </li>
+                    </ul>
+                    <a href="#contato" class="block text-center border border-gold text-gold px-6 py-3 font-medium hover:bg-gold hover:text-white transition">ASSINAR</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10 fade-in">
+                    <h2 class="font-serif text-3xl md:text-4xl text-black mb-6">Entre em Contato</h2>
+                    <p class="text-gray-700 mb-8">Agende sua consulta de avaliação gratuita e descubra como podemos ajudá-lo a alcançar seus objetivos estéticos.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="text-gold text-xl mr-4 mt-1">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-black">Endereço</h4>
+                                <p class="text-gray-600">Av. Paulista, 1000 - Jardins, São Paulo - SP</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="text-gold text-xl mr-4 mt-1">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-black">Telefone</h4>
+                                <p class="text-gray-600">(11) 9999-9999</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="text-gold text-xl mr-4 mt-1">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-black">Email</h4>
+                                <p class="text-gray-600">contato@bellezzaprime.com.br</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="text-gold text-xl mr-4 mt-1">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-black">Horário de Funcionamento</h4>
+                                <p class="text-gray-600">Segunda a Sexta: 9h às 20h<br>Sábado: 9h às 15h</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 fade-in">
+                    <form class="bg-white p-8 rounded-lg shadow-md">
+                        <div class="mb-6">
+                            <label for="name" class="block text-gray-700 mb-2">Nome Completo</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-gold">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-700 mb-2">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-gold">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="phone" class="block text-gray-700 mb-2">Telefone</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-gold">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="service" class="block text-gray-700 mb-2">Serviço de Interesse</label>
+                            <select id="service" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-gold">
+                                <option value="">Selecione um serviço</option>
+                                <option value="facial">Tratamento Facial</option>
+                                <option value="corporal">Tratamento Corporal</option>
+                                <option value="peeling">Peeling Químico</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 mb-2">Mensagem</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-gold"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gold text-black px-6 py-3 font-medium hover:bg-opacity-90 transition">ENVIAR MENSAGEM</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="fade-in">
+                    <h3 class="font-serif text-xl text-gold mb-4">BELLEZZA PRIME</h3>
+                    <p class="text-gray-400">Excelência em estética facial e corporal. Sua beleza, nossa arte.</p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="text-gray-400 hover:text-gold transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-gold transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-gold transition"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <h4 class="font-medium text-white mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-gold transition">Início</a></li>
+                        <li><a href="#servicos" class="text-gray-400 hover:text-gold transition">Serviços</a></li>
+                        <li><a href="#depoimentos" class="text-gray-400 hover:text-gold transition">Depoimentos</a></li>
+                        <li><a href="#precos" class="text-gray-400 hover:text-gold transition">Preços</a></li>
+                        <li><a href="#contato" class="text-gray-400 hover:text-gold transition">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="fade-in">
+                    <h4 class="font-medium text-white mb-4">Serviços</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Rejuvenescimento Facial</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Harmonização Corporal</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Peeling Químico</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Tratamentos Capilares</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Depilação a Laser</a></li>
+                    </ul>
+                </div>
+                
+                <div class="fade-in">
+                    <h4 class="font-medium text-white mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Assine nossa newsletter para receber novidades e promoções.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Seu email" class="px-4 py-2 w-full rounded-l focus:outline-none text-black">
+                        <button type="submit" class="bg-gold text-black px-4 py-2 rounded-r hover:bg-opacity-90 transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500 text-sm fade-in">
+                <p>&copy; 2023 Bellezza Prime. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+        
+        // Add fade-in class to elements when they come into view
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    fadeInObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        fadeElements.forEach(element => {
+            element.classList.add('opacity-0', 'transition-opacity', 'duration-700');
+            fadeInObserver.observe(element);
+        });
+        
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-black');
+                nav.classList.remove('bg-opacity-90');
+            } else {
+                nav.classList.add('bg-opacity-90');
+            }
+        });
+    </script>
+</body>
+</html>
